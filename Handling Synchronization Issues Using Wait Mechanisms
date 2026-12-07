@@ -1,0 +1,80 @@
+6. Identify the root cause of the failure.
+The failure occurs because the application takes 5–10 seconds to retrieve customer account details from the server. Selenium tries to access the account balance before the element is loaded.
+This causes NoSuchElementException.
+
+
+7. Difference between Implicit Wait, Explicit Wait and Fluent Wait
+          Implicit Wait                         Explicit Wait                                  Fluent Wait
+  Waits for elements globally.           Waits for a specific condition.             Waits with a specific polling interval. 
+  Applies to all elements.               Applies to particular elements.             Allows ignoring specified exceptions.
+  Simple to use.                         More flexible.                              Highly flexible.
+
+Implicit Wait:
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+Explicit Wait:
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+Fluent Wait:
+Wait<WebDriver> wait = new FluentWait<>(driver)
+    .withTimeout(Duration.ofSeconds(15))
+    .pollingEvery(Duration.ofSeconds(2))
+    .ignoring(NoSuchElementException.class);
+
+
+8. Most Appropriate Wait Mechanism
+Explicit Wait is the most appropriate mechanism.
+Reason:
+- Waits until the account balance element becomes visible.
+- Avoids unnecessary waiting.
+- Improves script stability.
+- Handles dynamic loading of account details.
+
+
+9. Selenium Java Code Using WebDriverWait and ExpectedConditions
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+public class BankingTest {
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://example.com");
+
+        driver.findElement(By.id("username")).sendKeys("customer");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("login")).click();
+
+        WebDriverWait wait = new WebDriverWait(
+            driver, Duration.ofSeconds(15)
+        );
+
+        WebElement balance = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(
+                By.id("accountBalance")
+            )
+        );
+
+        System.out.println("Account Balance: " + balance.getText());
+
+        driver.quit();
+    }
+}
+
+
+10. How intelligent waits using AI improve test stability
+AI-based intelligent waits improve test stability by:
+- Predicting element loading time.
+- Identifying dynamic web elements.
+- Adjusting wait time based on application performance.
+- Reducing test failures.
+- Improving test execution speed.
+
+Explicit Wait is the best choice for this scenario because it waits until the required account balance element becomes visible. It makes Selenium scripts more reliable and stable.
