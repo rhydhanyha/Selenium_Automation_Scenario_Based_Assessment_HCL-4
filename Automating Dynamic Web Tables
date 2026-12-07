@@ -1,0 +1,123 @@
+21. How will you identify the total number of rows and columns dynamically?
+We use findElements() with XPath to count the total rows and columns in a web table.
+Code:
+int rows = driver.findElements(
+    By.xpath("//table[@id='transactions']//tr")
+).size();
+
+int columns = driver.findElements(
+    By.xpath("//table[@id='transactions']//tr[1]/th")
+).size();
+
+System.out.println("Total Rows: " + rows);
+System.out.println("Total Columns: " + columns);
+
+
+22. XPath expression to identify the row containing Customer ID C102
+We use contains() or XPath text matching to identify the required row.
+XPath:
+//tr[td[text()='C102']]
+
+
+23. Retrieve the transaction amount and status for the identified customer
+We use findElement() and getText() to retrieve the required values.
+Code:
+String amount = driver.findElement(
+    By.xpath("//tr[td[text()='C102']]/td[4]")
+).getText();
+
+String status = driver.findElement(
+    By.xpath("//tr[td[text()='C102']]/td[5]")
+).getText();
+
+System.out.println("Amount: " + amount);
+System.out.println("Status: " + status);
+
+
+24. Explain how to traverse rows and columns dynamically
+We use findElements() and loops to traverse all rows and columns in a web table.
+Code:
+List<WebElement> rows = driver.findElements(
+    By.xpath("//table[@id='transactions']//tr")
+);
+
+for (WebElement row : rows) {
+
+    List<WebElement> columns = row.findElements(
+        By.xpath("./th | ./td")
+    );
+
+    for (WebElement column : columns) {
+        System.out.print(column.getText() + " ");
+    }
+
+    System.out.println();
+}
+
+
+25. Validation mechanism to verify whether transaction status is Success
+We compare the actual transaction status with the expected status using equals().
+Code:
+if (status.equals("Success")) {
+    System.out.println("Transaction Successful");
+} else {
+    System.out.println("Transaction Not Successful");
+}
+
+Java Selenium Program:
+
+import java.util.List;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class DynamicTableTest {
+
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://example.com");
+
+        int rows = driver.findElements(
+            By.xpath("//table[@id='transactions']//tr")
+        ).size();
+
+        int columns = driver.findElements(
+            By.xpath("//table[@id='transactions']//tr[1]/th")
+        ).size();
+
+        System.out.println("Rows: " + rows);
+        System.out.println("Columns: " + columns);
+
+        String amount = driver.findElement(
+            By.xpath("//tr[td[text()='C102']]/td[4]")
+        ).getText();
+
+        String status = driver.findElement(
+            By.xpath("//tr[td[text()='C102']]/td[5]")
+        ).getText();
+
+        System.out.println("Amount: " + amount);
+        System.out.println("Status: " + status);
+
+        if (status.equals("Success")) {
+            System.out.println("Transaction Successful");
+        } else {
+            System.out.println("Transaction Not Successful");
+        }
+
+        driver.quit();
+    }
+}
+
+Output:
+
+Rows: 4
+Columns: 5
+Amount: 3000
+Status: Pending
+Transaction Not Successful.
+
+Dynamic web tables can be automated using findElements(), XPath and loops. These methods help identify rows, columns and verify transaction details even when the number of rows changes.
