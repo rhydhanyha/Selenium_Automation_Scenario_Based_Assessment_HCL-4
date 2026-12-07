@@ -1,0 +1,165 @@
+36. How will you capture screenshots automatically when a test fails?
+We use the TakesScreenshot interface in Selenium to capture screenshots when a test fails.
+Code:
+
+public void takeScreenshot(WebDriver driver) throws IOException {
+
+    TakesScreenshot ts = (TakesScreenshot) driver;
+
+    File source = ts.getScreenshotAs(OutputType.FILE);
+
+    File destination = new File("screenshots/failure.png");
+
+    Files.copy(source.toPath(), destination.toPath());
+}
+
+
+37. Explain the role of ITestListener and ISuiteListener.
+ITestListener:
+- Monitors individual test execution.
+- Captures test success and failure.
+- Executes when a test starts, succeeds or fails.
+- Helps capture screenshots automatically.
+
+ISuiteListener:
+- Monitors complete TestNG suite execution.
+- Executes before and after the test suite.
+- Helps generate overall test reports.
+- Tracks suite execution status.
+
+
+38. How will you integrate Log4j for execution logging?
+Log4j is a logging framework used to record test execution information, errors and debugging details.
+Example:
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+public class LoginTest {
+
+    private static final Logger log =
+        LogManager.getLogger(LoginTest.class);
+
+    public void testLogin() {
+
+        log.info("Login test started");
+
+        log.error("Login test failed");
+
+        log.info("Login test completed");
+    }
+}
+
+Log4j Levels:
+- TRACE – Detailed information.
+- DEBUG – Debugging information.
+- INFO – General execution information.
+- WARN – Warning messages.
+- ERROR – Error messages.
+- FATAL – Critical errors.
+
+
+39. Explain how exception handling can improve automation reliability.
+Exception handling uses try, catch and finally to handle runtime errors.
+
+Advantages:
+- Prevents unexpected test termination.
+- Helps identify errors.
+- Improves script reliability.
+- Ensures browser cleanup.
+- Makes debugging easier.
+
+Example:
+
+try {
+    driver.findElement(By.id("login")).click();
+}
+catch (NoSuchElementException e) {
+    System.out.println("Element not found: " + e.getMessage());
+}
+finally {
+    driver.quit();
+}
+
+
+40. Design a reporting mechanism that captures test name, failure reason, screenshot and execution timestamp.
+We can use TestNG Listeners, Selenium screenshots and Log4j to create a centralized failure-reporting mechanism.
+Code:
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.time.LocalDateTime;
+
+import org.openqa.selenium.*;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
+
+public class TestListener implements ITestListener {
+
+    public void onTestFailure(ITestResult result) {
+
+        WebDriver driver = (WebDriver)
+            result.getTestContext()
+                  .getAttribute("driver");
+
+        System.out.println("Test Name: " +
+            result.getName());
+
+        System.out.println("Failure Reason: " +
+            result.getThrowable());
+
+        System.out.println("Execution Time: " +
+            LocalDateTime.now());
+
+        if (driver != null) {
+            try {
+                TakesScreenshot ts =
+                    (TakesScreenshot) driver;
+
+                File source = ts.getScreenshotAs(
+                    OutputType.FILE);
+
+                File destination = new File(
+                    "screenshots/" +
+                    result.getName() + ".png");
+
+                Files.copy(
+                    source.toPath(),
+                    destination.toPath());
+                
+                System.out.println("Screenshot captured");
+
+            } catch (IOException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+}
+
+TestNG XML Configuration:
+
+<suite name="AutomationSuite">
+
+    <listeners>
+        <listener class-name="TestListener"/>
+    </listeners>
+
+    <test name="BankingTests">
+        <classes>
+            <class name="LoginTest"/>
+        </classes>
+    </test>
+
+</suite>
+
+Reporting Mechanism:
+The report captures the following information:
+                       Details                                           Description 
+                      Test Name                                      Name of failed test 
+                     Failure Reason                               Exception or error message 
+                       Screenshot                                   Captured failure image 
+                       Timestamp                                  Test failure date and time 
+                         Status                                          Pass or Fail 
+
+TestNG Listeners, Log4j, screenshots and exception handling help create a centralized failure-reporting mechanism. They improve debugging, test monitoring and automation reliability.
