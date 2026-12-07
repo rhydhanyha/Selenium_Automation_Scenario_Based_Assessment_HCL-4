@@ -1,0 +1,132 @@
+16. Suitable Selenium methods for handling each form element
+             Form Element                             Selenium Method
+             Student Name                               sendKeys()
+         Gender – Radio Button                    click() and isSelected()
+         Department – Dropdown                        Select class
+         Skills – Checkboxes                      click() and isSelected()
+          Upload Certificate                          sendKeys()
+            Submit Button                              click()
+
+
+17. How does the Select class handle single-select and multi-select dropdowns?
+The Select class is used to handle dropdown elements in Selenium.
+Single-select dropdown:
+Select dept = new Select(
+    driver.findElement(By.id("department"))
+);
+
+dept.selectByVisibleText("ECE");
+
+Multi-select dropdown:
+Select skills = new Select(
+    driver.findElement(By.id("skills"))
+);
+
+skills.selectByVisibleText("Java");
+skills.selectByVisibleText("SQL");
+
+Important methods:
+- selectByVisibleText() – Selects by visible text.
+- selectByValue() – Selects by value.
+- selectByIndex() – Selects by index.
+- isMultiple() – Checks whether multiple options can be selected.
+- deselectAll() – Deselects all options in a multi-select dropdown.
+
+
+18. How will you automate dynamically enabled checkboxes?
+Use Explicit Wait with `ExpectedConditions.elementToBeClickable().
+First select the department, then wait until the checkbox becomes enabled and click it.
+Code:
+driver.findElement(By.id("department")).click();
+
+WebDriverWait wait = new WebDriverWait(
+    driver, Duration.ofSeconds(10)
+);
+
+WebElement checkbox = wait.until(
+    ExpectedConditions.elementToBeClickable(
+        By.id("javaSkill")
+    )
+);
+
+checkbox.click();
+
+
+19. How will you upload a certificate using Selenium?
+Use sendKeys() with the complete file path.
+Code:
+driver.findElement(By.id("certificate"))
+      .sendKeys("C:\\Documents\\certificate.pdf");
+
+
+20. Java Selenium Script to Automate the Registration Process
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+public class RegistrationTest {
+
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://example.com");
+
+        driver.manage().window().maximize();
+
+        WebDriverWait wait = new WebDriverWait(
+            driver, Duration.ofSeconds(10)
+        );
+
+        driver.findElement(By.id("studentName"))
+              .sendKeys("Arun");
+
+        driver.findElement(By.id("male")).click();
+
+        WebElement department = wait.until(
+            ExpectedConditions.elementToBeClickable(
+                By.id("department")
+            )
+        );
+
+        Select dept = new Select(department);
+        dept.selectByVisibleText("ECE");
+
+        WebElement skill = wait.until(
+            ExpectedConditions.elementToBeClickable(
+                By.id("javaSkill")
+            )
+        );
+
+        skill.click();
+
+        driver.findElement(By.id("certificate"))
+              .sendKeys("C:\\Documents\\certificate.pdf");
+
+        driver.findElement(By.id("submit")).click();
+
+        WebElement message = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(
+                By.id("successMessage")
+            )
+        );
+
+        System.out.println(message.getText());
+
+        System.out.println("Registration completed successfully.");
+
+        driver.quit();
+    }
+}
+
+Output:
+
+Registration completed successfully.
+
+Selenium WebElement methods, Select class, Explicit Wait and sendKeys() help automate complex registration forms. They make form automation easier and more reliable.
