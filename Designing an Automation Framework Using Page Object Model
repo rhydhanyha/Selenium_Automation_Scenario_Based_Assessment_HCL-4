@@ -1,0 +1,184 @@
+31. Identify the limitations of the existing automation architecture.
+The existing automation architecture has all Selenium scripts in a single Java class.
+Limitations:
+- Code duplication.
+- Difficult to maintain.
+- Less code reusability.
+- Difficult to identify errors.
+- UI changes require modifying multiple scripts.
+- Poor readability and scalability.
+
+
+32. Design a Page Object Model (POM)-based framework.
+Page Object Model (POM) is a design pattern in Selenium that separates web page elements and actions from test scripts.
+Framework Design:
+1. Login Page
+2. Product Search Page
+3. Add to Cart Page
+4. Payment Page
+5. Order Confirmation Page
+6. Test Classes
+7. Utility Classes
+
+Working Flow:
+
+                              Test Class
+                                  |
+                              Page Classes
+                                  |
+                          Web Elements and Methods
+                                  |
+                            Selenium WebDriver
+                                  |
+                              Applications
+
+
+33. Explain how Page Classes and Test Classes should be separated.
+Page Classes:
+- Store web element locators.
+- Contain reusable methods.
+- Perform page actions.
+- Handle UI interactions.
+
+Test Classes:
+- Execute test cases.
+- Call Page Class methods.
+- Verify expected results.
+- Use TestNG annotations and assertions.
+
+Example:
+Page Class:
+
+public class LoginPage {
+
+    WebDriver driver;
+
+    By username = By.id("username");
+    By password = By.id("password");
+    By login = By.id("login");
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public void login(String user, String pass) {
+        driver.findElement(username).sendKeys(user);
+        driver.findElement(password).sendKeys(pass);
+        driver.findElement(login).click();
+    }
+}
+
+Test Class:
+
+public class LoginTest {
+
+    @Test
+    public void testLogin() {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://example.com");
+
+        LoginPage page = new LoginPage(driver);
+
+        page.login("admin", "12345");
+
+        driver.quit();
+    }
+}
+
+
+34. Explain the role of PageFactory and Object Repository.
+PageFactory is a Selenium class used to initialize web elements using @FindBy.
+
+Example:
+@FindBy(id = "username")
+WebElement username;
+
+@FindBy(id = "password")
+WebElement password;
+
+@FindBy(id = "login")
+WebElement login;
+
+Initialize elements:
+PageFactory.initElements(driver, this);
+
+Advantages:
+- Reduces locator code.
+- Improves readability.
+- Makes page classes easier to maintain.
+
+Object Repository:
+Object Repository stores web element locators in a centralized location.
+
+Example:
+username = id:username
+password = id:password
+login = id:login
+
+Advantages:
+- Easy locator maintenance.
+- Reduces code duplication.
+- Improves reusability.
+
+
+35. Propose a Maven project structure with TestNG integration and reusable utility classes.
+Maven Project Structure:
+
+EcommerceAutomation
+│
+├── src/main/java
+│   ├── pages
+│   │   ├── LoginPage.java
+│   │   ├── ProductPage.java
+│   │   ├── CartPage.java
+│   │   ├── PaymentPage.java
+│   │   └── OrderPage.java
+│   │
+│   └── utilities
+│       ├── BaseClass.java
+│       ├── WaitUtils.java
+│       └── ConfigReader.java
+│
+├── src/test/java
+│   └── tests
+│       ├── LoginTest.java
+│       ├── ProductTest.java
+│       ├── CartTest.java
+│       └── PaymentTest.java
+│
+├── src/test/resources
+│   └── testng.xml
+│
+└── pom.xml
+
+Maven (pom.xml):
+Maven is a build management tool used to manage dependencies and execute automation tests.
+
+Example dependencies:
+<dependencies>
+
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.27.0</version>
+    </dependency>
+
+    <dependency>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>7.10.2</version>
+        <scope>test</scope>
+    </dependency>
+
+</dependencies>
+
+
+Reusable Utility Classes:
+- BaseClass – Browser setup and closing.
+- WaitUtils – Handles explicit waits.
+- ConfigReader – Reads configuration properties.
+- ScreenshotUtils – Captures screenshots.
+
+Page Object Model improves code reusability, readability and maintainability. Maven manages dependencies, TestNG executes test cases, and utility classes reduce code duplication. This framework is suitable for large e-commerce applications.
