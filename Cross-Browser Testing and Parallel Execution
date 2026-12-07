@@ -1,0 +1,166 @@
+41. Explain how to configure ChromeDriver, FirefoxDriver and EdgeDriver.
+Selenium supports multiple browsers using different WebDriver classes.
+
+ChromeDriver:
+WebDriver driver = new ChromeDriver();
+
+FirefoxDriver:
+WebDriver driver = new FirefoxDriver();
+
+EdgeDriver:
+WebDriver driver = new EdgeDriver();
+
+Browser Configuration:
+- Install the required browser.
+- Add Selenium WebDriver dependency.
+- Ensure browser and driver compatibility.
+- Configure browser options if required.
+
+Selenium 4 supports Selenium Manager, which can automatically manage browser drivers.
+
+
+42. Design browser parameterization using TestNG XML.
+TestNG XML allows us to pass browser names as parameters to test methods.
+
+TestNG XML:
+
+<suite name="CrossBrowserSuite">
+
+    <test name="ChromeTest">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="CrossBrowserTest"/>
+        </classes>
+    </test>
+
+    <test name="FirefoxTest">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="CrossBrowserTest"/>
+        </classes>
+    </test>
+
+    <test name="EdgeTest">
+        <parameter name="browser" value="edge"/>
+        <classes>
+            <class name="CrossBrowserTest"/>
+        </classes>
+    </test>
+
+</suite>
+
+
+43. Explain how parallel execution can be configured using TestNG.
+Parallel execution allows test cases to run simultaneously in different browsers.
+
+TestNG XML:
+
+<suite name="CrossBrowserSuite"
+       parallel="tests"
+       thread-count="3">
+
+    <test name="Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="CrossBrowserTest"/>
+        </classes>
+    </test>
+
+    <test name="Firefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="CrossBrowserTest"/>
+        </classes>
+    </test>
+
+    <test name="Edge">
+        <parameter name="browser" value="edge"/>
+        <classes>
+            <class name="CrossBrowserTest"/>
+        </classes>
+    </test>
+
+</suite>
+
+Advantages:
+- Reduces execution time.
+- Tests multiple browsers simultaneously.
+- Improves testing efficiency.
+- Identifies browser-specific issues.
+
+
+44. Identify possible reasons for browser-specific failures.
+Possible reasons include:
+1. Different browser versions.
+2. Browser compatibility issues.
+3. Different JavaScript execution.
+4. Different CSS rendering.
+5. Incorrect locators.
+6. Browser-specific security settings.
+7. Timing and synchronization issues.
+8. Different browser configurations.
+
+Solution: Use stable locators, Explicit Waits and compatible browser configurations.
+
+
+45. Design a cross-browser execution strategy with separate reports for each browser.
+We can use TestNG parameterization and parallel execution to execute test cases in Chrome, Firefox and Edge.
+
+Java Selenium Code:
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterMethod;
+
+public class CrossBrowserTest {
+
+    WebDriver driver;
+
+    @BeforeMethod
+    @Parameters("browser")
+    public void setup(String browser) {
+
+        if (browser.equalsIgnoreCase("chrome")) {
+            driver = new ChromeDriver();
+        }
+        else if (browser.equalsIgnoreCase("firefox")) {
+            driver = new FirefoxDriver();
+        }
+        else if (browser.equalsIgnoreCase("edge")) {
+            driver = new EdgeDriver();
+        }
+
+        driver.manage().window().maximize();
+    }
+
+    @Test
+    public void testApplication() {
+
+        driver.get("https://example.com");
+
+        System.out.println(
+            "Browser: " + driver.getTitle()
+        );
+    }
+
+    @AfterMethod
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}
+
+Separate Reports:
+- Chrome – Chrome test execution report.
+- Firefox – Firefox test execution report.
+- Edge – Edge test execution report.
+
+TestNG generates execution results, and separate report folders can be configured using reporting tools such as Extent Reports.
+
+Cross-browser testing ensures that an application works correctly across Chrome, Firefox and Edge. TestNG parameterization and parallel execution reduce testing time and improve application compatibility.
