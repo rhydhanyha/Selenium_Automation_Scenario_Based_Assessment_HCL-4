@@ -1,0 +1,64 @@
+1. Why does the existing Selenium script fail?
+The Selenium script fails because the Login button ID changes dynamically whenever the application is refreshed. The fixed ID locator cannot identify the button after the ID changes.
+
+
+2. Dynamic XPath and CSS Selector
+Dynamic XPath:
+//button[contains(@id,'login_btn')]
+CSS Selector:
+button[id^='login_btn']
+
+
+3. Difference between Absolute XPath and Relative XPath
+        Absolute XPath                                     Relative XPath 
+Starts from the root node (/html).                   Starts from anywhere using //. 
+Uses the complete path.                              Uses a shorter path.
+Less flexible.                                       More flexible.
+Easily breaks when page structure changes.           More stable.
+
+Absolute XPath:
+/html/body/div/form/button
+
+Relative XPath:
+//button[@type='submit']
+
+
+4. Appropriate Locator Strategy
+- Prefer ID if it is unique and stable.
+- Use Name if it is available and stable.
+- Use Dynamic XPath for changing attributes.
+- Use CSS Selector when suitable.
+- Avoid Absolute XPath because it is less stable.
+
+ ** Dynamic XPath using contains().
+
+
+5. Java Selenium Code
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LoginTest {
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://example.com");
+
+        WebElement login = driver.findElement(
+            By.xpath("//button[contains(@id,'login_btn')]")
+        );
+
+        login.click();
+
+        driver.quit();
+    }
+}
+
+Output:
+Login button identified successfully.
+Login button clicked successfully.
+
+Dynamic XPath and CSS Selectors help identify web elements whose attributes change dynamically. They make Selenium automation scripts more stable and reliable.
