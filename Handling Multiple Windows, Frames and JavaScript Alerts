@@ -1,0 +1,104 @@
+11. How will you switch from the parent window to the child window?
+We use getWindowHandles() to get all browser windows and switchTo().window() to switch to the child window.
+Code:
+String parent = driver.getWindowHandle();
+
+Set<String> windows = driver.getWindowHandles();
+
+for (String window : windows) {
+    if (!window.equals(parent)) {
+        driver.switchTo().window(window);
+    }
+}
+
+
+12. How will you identify and switch to the required iframe?
+We use switchTo().frame() to switch into an iframe.
+Code:
+driver.switchTo().frame("customerFrame");
+
+We can identify frames using:
+- Frame ID
+- Frame Name
+- Frame Index
+- WebElement
+
+
+13. How will you retrieve customer information from the frame?
+We use findElement() and getText() to retrieve customer information.
+Code:
+String customerName = driver.findElement(
+    By.id("customerName")
+).getText();
+
+System.out.println(customerName);
+
+
+14. How will you handle the JavaScript confirmation alert?
+We use switchTo().alert() to handle JavaScript alerts.
+- accept() – Clicks OK.
+- dismiss() – Clicks Cancel.
+- getText() – Retrieves alert message.
+- sendKeys() – Enters text into a prompt alert.
+Code:
+Alert alert = driver.switchTo().alert();
+
+System.out.println(alert.getText());
+
+alert.accept();
+
+
+15. Java Selenium Code for Window Switching, Frame Handling and Alert Acceptance
+
+import java.util.Set;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class InsuranceTest {
+
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://example.com");
+
+        driver.findElement(By.id("policyDetails")).click();
+
+        String parent = driver.getWindowHandle();
+
+        Set<String> windows = driver.getWindowHandles();
+
+        for (String window : windows) {
+            if (!window.equals(parent)) {
+                driver.switchTo().window(window);
+            }
+        }
+
+        driver.switchTo().frame("customerFrame");
+
+        String name = driver.findElement(
+            By.id("customerName")
+        ).getText();
+
+        System.out.println("Customer Name: " + name);
+
+        driver.switchTo().defaultContent();
+
+        driver.findElement(By.id("deletePolicy")).click();
+
+        Alert alert = driver.switchTo().alert();
+
+        System.out.println("Alert: " + alert.getText());
+
+        alert.accept();
+
+        System.out.println("Policy deleted successfully.");
+
+        driver.quit();
+    }
+}
+
+Selenium provides Window Handles for switching browser windows, Frames for accessing iframe elements and Alerts for handling JavaScript pop-ups. These methods help automate complex web applications.
