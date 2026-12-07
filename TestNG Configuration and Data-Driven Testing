@@ -1,0 +1,102 @@
+26. Explain how @DataProvider can be used to supply multiple test data combinations.
+@DataProvider is used to provide multiple sets of test data to a single test method.
+It avoids writing separate test scripts for each username and password combination.
+Example:
+@DataProvider(name = "loginData")
+public Object[][] getData() {
+    return new Object[][] {
+        {"user1", "pass1"},
+        {"user2", "pass2"},
+        {"user3", "pass3"}
+    };
+}
+
+
+27. TestNG test method to validate login functionality using multiple datasets
+
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+public class LoginTest {
+
+    @DataProvider(name = "loginData")
+    public Object[][] getData() {
+        return new Object[][] {
+            {"user1", "pass1"},
+            {"user2", "pass2"},
+            {"user3", "pass3"}
+        };
+    }
+
+    @Test(dataProvider = "loginData")
+    public void login(String username, String password) {
+
+        System.out.println("Username: " + username);
+        System.out.println("Password: " + password);
+
+        System.out.println("Login test executed");
+    }
+}
+
+
+28. Explain the use of @BeforeMethod, @AfterMethod and @Test.
+
+              Annotation                                     Purpose 
+            @BeforeMethod                           Executes before every test method.
+            @AfterMethod                            Executes after every test method.
+               @Test                                Identifies a test method. 
+Example:
+@BeforeMethod
+public void setup() {
+    System.out.println("Browser opened");
+}
+
+@Test
+public void testLogin() {
+    System.out.println("Login testing");
+}
+
+@AfterMethod
+public void close() {
+    System.out.println("Browser closed");
+}
+
+
+29. How can priority, dependsOnMethods and invocationCount be used?
+Priority: Defines the execution order of test methods.
+@Test(priority = 1)
+public void login() {}
+
+@Test(priority = 2)
+public void dashboard() {}
+
+dependsOnMethods: Executes a test only after its dependent test passes.
+@Test
+public void login() {}
+
+@Test(dependsOnMethods = "login")
+public void dashboard() {}
+
+invocationCount: Executes the same test multiple times.
+@Test(invocationCount = 5)
+public void testLogin() {
+    System.out.println("Login tested");
+}
+
+
+30. Explain how parallel execution can reduce overall execution time.
+Parallel execution allows multiple test cases to run simultaneously instead of executing one by one.
+Advantages:
+- Reduces execution time.
+- Saves testing effort.
+- Improves test efficiency.
+- Supports multiple browsers and test cases.
+TestNG XML Example:
+<suite name="BankingTest" parallel="methods" thread-count="3">
+    <test name="LoginTests">
+        <classes>
+            <class name="LoginTest"/>
+        </classes>
+    </test>
+</suite>
+TestNG supports data-driven testing using @DataProvider, test configuration using annotations and parallel execution. It reduces code duplication, saves time and improves automation testing efficiency.
